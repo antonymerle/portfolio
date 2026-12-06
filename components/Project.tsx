@@ -15,13 +15,15 @@ const Project: React.FC<IMainProject> = ({
   justify,
 }) => {
   const ref = useRef(null);
+  const slideDirection =
+    justify === "right" ? "animate-slide-in-ltr" : "animate-slide-in-rtl";
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add(justifyLookupTable.slideDirection);
+            entry.target.classList.add(slideDirection);
             observer.unobserve(entry.target);
           }
         });
@@ -38,14 +40,12 @@ const Project: React.FC<IMainProject> = ({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [slideDirection]);
 
   const justifyLookupTable = {
     absPos: justify === "right" ? "xl:ml-64" : null,
     stackJustification:
       justify === "right" ? "lg:justify-start" : "lg:justify-end",
-    slideDirection:
-      justify === "right" ? "animate-slide-in-ltr" : "animate-slide-in-rtl",
     descriptionJustification:
       justify === "right" ? "lg:text-left" : "lg:text-right",
   };
@@ -68,7 +68,7 @@ lg:bg-transparent lg:grid lg:grid-cols-12 lg:grid-rows-6 lg:gap-2 lg:overflow-hi
           width={projectImage.width}
           height={projectImage.height}
           alt={projectImage.imageAlt}
-          priority={true}
+          preload
         />
       </div>
       <div

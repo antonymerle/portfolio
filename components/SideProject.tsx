@@ -47,7 +47,7 @@ const SideProject: React.FC<Props> = ({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [delayClass]);
 
   return (
     <li

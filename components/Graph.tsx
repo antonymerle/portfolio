@@ -2,11 +2,9 @@ import { useCallback } from "react";
 // import { Container, Engine } from "tsparticles-engine";
 import Particles from "react-particles";
 import { loadFull } from "tsparticles";
-import { loadLinksPreset } from "tsparticles-preset-links";
 
 const Graph = () => {
   const particlesInit = useCallback(async (engine: any) => {
-    await loadLinksPreset(engine);
     await loadFull(engine);
   }, []);
 
@@ -44,8 +42,11 @@ const Graph = () => {
             },
           },
         },
-        preset: "links",
         particles: {
+          links: { distance: 150, enable: true },
+          move: { enable: true },
+          size: { value: 1 },
+          shape: { type: "circle" },
           number: {
             value: 80,
             density: {
